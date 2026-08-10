@@ -1,0 +1,37 @@
+# ElectrumX for Ghost (GHOST).
+#
+# Prereqs:
+#   1. A fully-synced, unpruned ghostd with: server=1, txindex=1,
+#      rpcbind=0.0.0.0 (or docker bridge IP), rpcallowip=172.16.0.0/12
+#   2. Fill in DAEMON_URL below with your RPC credentials.
+#
+# First sync takes several hours (the full chain is re-indexed).
+# TCP/SSL/WSS ports stay closed until ElectrumX has caught up to the tip.
+
+services:
+  ghost-electrumx:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: ghost-electrumx
+    restart: unless-stopped
+    environment:
+      - COIN=Ghost
+      - NET=mainnet
+      - DAEMON_URL=http://ghostrpc:CHANGEME@host.docker.internal:51725/
+      - DB_DIRECTORY=/data/electrumx
+      - SERVICES=tcp://:50001,ssl://:50002,wss://:50004,rpc://127.0.0.1:8000
+      # - REPORT_SERVICES=ssl://your.hostname.example:50002,wss://your.hostname.example:50004
+      - CACHE_MB=800
+      - MAX_SESSIONS=1000
+    ports:
+      - "50001:50001"
+      - "50002:50002"
+      - "50004:50004"
+    volumes:
+      - ghost-electrumx-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  ghost-electrumx-data:
