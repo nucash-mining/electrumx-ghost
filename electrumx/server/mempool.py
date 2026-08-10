@@ -331,7 +331,9 @@ class MemPool:
                 # Drop generation-like inputs from MemPoolTx.prevouts
                 txin_pairs = tuple((txin.prev_hash, txin.prev_idx)
                                    for txin in tx.inputs
-                                   if not txin.is_generation())
+                                   if not (txin.is_generation()
+                                           or (hasattr(txin, '_is_anon_input')
+                                               and txin._is_anon_input())))
                 txout_pairs = tuple((to_hashX(txout.pk_script), txout.value)
                                     for txout in tx.outputs)
                 txs[hash] = MemPoolTx(txin_pairs, None, txout_pairs,
