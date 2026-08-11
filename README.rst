@@ -1,8 +1,3 @@
-.. image:: https://travis-ci.org/spesmilo/electrumx.svg?branch=master
-    :target: https://travis-ci.org/spesmilo/electrumx
-.. image:: https://coveralls.io/repos/github/spesmilo/electrumx/badge.svg
-    :target: https://coveralls.io/github/spesmilo/electrumx
-
 .. image:: docs/ghost-logo.jpg
     :width: 120px
     :alt: Ghost
