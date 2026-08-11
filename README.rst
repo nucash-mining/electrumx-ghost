@@ -3,6 +3,11 @@
 .. image:: https://coveralls.io/repos/github/spesmilo/electrumx/badge.svg
     :target: https://coveralls.io/github/spesmilo/electrumx
 
+.. image:: docs/ghost-logo.jpg
+    :width: 120px
+    :alt: Ghost
+    :align: center
+
 ==========================================
 ElectrumX for Ghost (GHOST)
 ==========================================
